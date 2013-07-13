@@ -1,6 +1,3 @@
-Room.js Player's Manual
-=======================
-
 This document should describe:
 
 * How to log in and create players
