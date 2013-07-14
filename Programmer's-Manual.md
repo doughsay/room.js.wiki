@@ -23,7 +23,7 @@ Eval
 
 Room.js programmers have access to the `eval` command. It will evaluate any javascript code (use `evalc` for coffeescript) and show you the output. Try it like this: `eval 2+2`.
 
-Eval works similarly to, but not quite like, a coffeescript repl. It will evaluate statements, but won't keep track of any assignments. `eval x = 42` will work, but a subsequent statement `eval x+10` will cause a ReferenceError, as x is not defined.
+Eval works similarly to, but not quite like, a javascript/coffeescript repl. It will evaluate statements, but won't keep track of any assignments. `eval x = 42` will work, but a subsequent statement `eval x + 10` will cause a ReferenceError, as x is not defined.
 
 The eval context has several variables and functions defined. The most important and relevant right now are:
 
