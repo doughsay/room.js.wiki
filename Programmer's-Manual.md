@@ -13,10 +13,40 @@ This document should describe:
 
 It should not be specific to any database, but should include examples from the example database.
 
+------------------
+Programmers in room.js are any players that have the `isProgrammer` bit set to `true`. Only another programmer can do this for you. The seed database that comes with the source code comes with one player who is also a programmer. Use these credentials to log in as him: username: `root`, password: `p@ssw0rd`.
+
+Additionally, there is a live demo running at http://rjs.infinitymotel.net/ where every player is treated as a programmer.
+
+Eval
+----
+
+Room.js programmers have access to the `eval` command. It will evaluate any coffeescript code for you right in your client and show you the output. Try it like this: `eval 2+2`.
+
+Eval works similarly to, but not quite like, a coffeescript repl. It will evaluate statements, but won't keep track of any assignments. `eval x = 42` will work, but a subsequent statement `eval x+10` will cause a ReferenceError, as x is not defined.
+
+The eval context has several variables and functions defined. The most important and relevant right now are:
+
+* `player`: this is you, the player running the command. (also `this` in eval context)
+* `$`: this is a function that lets you get a reference to an object if you know its ID. (e.g. `eval $(3)` will get you the root player in the example database.)
+
+Objects in room.js are mutable in the standard way you would expect a js object to behave:
+
+```
+> eval player.foo = "bar"
+"bar"
+> eval player.foo
+"bar"
+> delete player.foo
+true
+> eval player.foo
+undefined
+```
+
 The Command Parser
 ------------------
 
-The command parser in room.js is pretty basic; this is how it works step by step:
+To understand how to create new content inside a room.js server, we first need to understand the command parser. The command parser in room.js is pretty basic; this is how it works step by step:
 
 1. It takes the first word in your command and treats that as the `verb`.
 2. It reads the rest of the command and looks for prepositions like `at`, `in`, `inside of`.
@@ -35,6 +65,12 @@ Examples:
  * direct object: `the sword`
  * preposition: `from`
  * indirect object: `the stone`
+
+Object Matching
+---------------
+
+The command parser 
+Now that we've got some direct and indirect objects specified by a command, we can search for these objects
 
 Verbs
 -----
