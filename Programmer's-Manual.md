@@ -68,13 +68,31 @@ Examples:
  * preposition: `from`
  * indirect object: `the stone`
 
+Try it out yourself by running: `eval parse "take the sword from the stone"`.
+
 Object Matching
 ---------------
 
-The command parser 
-Now that we've got some direct and indirect objects specified by a command, we can search for these objects
+The command parser just extracts strings from the command. Now we need to actually find objects matching those string descriptions. Objects are searched for in two places:
 
-Verbs
------
+1. Objects you are holding.
+2. Objects in the location you are in.
 
-Verbs are the actual actions that you want your player to perform. They are attached to objects in the world, and are found (and then executed) after you enter a command. The order and scope in which verbs are searched for is described below.
+Objects are matched by comparing the search string with the name of each object and all of its aliases.
+
+Now we have a list of objects that were mentioned in the command. Add to that list the current player (you) and the location the player is in. We use this list of objects to search for the verb to be executed.
+
+Matching Verbs
+--------------
+
+Verbs are the actual actions that you want your player to perform. They are attached to objects in the world, and are found (and then executed) after you enter a command. The previous section described how the server finds all objects mentioned in a command. The server then searches all those objects in a specific order (described below) and executes the first verb that it finds.
+
+1. The player
+2. The location the player is in
+3. The direct object
+4. The indirect object
+
+Verb Execution
+--------------
+
+TODO
