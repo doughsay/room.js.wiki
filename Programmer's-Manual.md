@@ -29,6 +29,8 @@ The eval context has several variables and functions defined. The most important
 
 * `player`: this is you, the player running the command. (also `this` in eval context)
 * `$`: this is a function that lets you get a reference to an object if you know its ID. (e.g. `eval $(3)` will get you the root player in the example database.)
+* `list`: this function will list all objects in the database.
+* `search`: this function will search for objects that contain the string passed in in their names.
 
 Objects in room.js are mutable in the standard way you would expect a js object to behave:
 
