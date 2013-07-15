@@ -39,7 +39,7 @@ Objects in room.js are mutable in the standard way you would expect a js object 
 "bar"
 > eval player.foo
 "bar"
-> delete player.foo
+> eval delete player.foo
 true
 > eval player.foo
 undefined
