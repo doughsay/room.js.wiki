@@ -1,3 +1,5 @@
+NOTE: these wiki pages are out of date!
+
 This document should describe:
 
 * How to get to the editor
