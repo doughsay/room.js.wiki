@@ -1,3 +1,5 @@
+NOTE: these wiki pages are out of date!
+
 Some basic info pertinent to players. If you want to learn how to be a programmer in room.js, read the [[Programmer's Manual]].
 
 Connecting
